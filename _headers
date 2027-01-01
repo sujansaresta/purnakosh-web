@@ -1,0 +1,23 @@
+# Response headers for the Cloudflare site (Workers static assets). GitHub Pages ignores this file.
+# The app page's Content-Security-Policy is also a <meta> tag in index.html (GitHub Pages ignores this file); here the same policy covers every page of
+# the Cloudflare site, and only a header can set frame-ancestors. When both exist the browser applies both. test-web-headers.mjs keeps the two the same.
+# HSTS has no includeSubDomains or preload on purpose: it covers this host only, and nothing here needs more.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://purnakosh-api.nepali-tech.workers.dev; base-uri 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Caching. Files under _expo/static carry a content hash in their name, so a changed file is a new address and the old one can be kept for a year.
+# Everything else keeps its name between builds: the browser must ask again (a 304 costs nothing) so a new build is seen at once.
+/_expo/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/sw.js
+  Cache-Control: no-cache
+/precache.json
+  Cache-Control: no-cache
+/register-sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
